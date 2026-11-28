@@ -13,7 +13,7 @@ interface FetchNotesParams {
   search?: string;
 }
 
-interface CreateNoteData {
+export interface CreateNoteData {
   title: string;
   content: string;
   tag: NoteTag;
