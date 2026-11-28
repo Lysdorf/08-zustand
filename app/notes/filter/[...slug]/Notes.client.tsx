@@ -1,11 +1,10 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 
-import Modal from "../../../../components/Modal/Modal";
-import NoteForm from "../../../../components/NoteForm/NoteForm";
 import NoteList from "../../../../components/NoteList/NoteList";
 import Pagination from "../../../../components/Pagination/Pagination";
 import SearchBox from "../../../../components/SearchBox/SearchBox";
@@ -20,7 +19,6 @@ interface NotesClientProps {
 export default function NotesClient({ tag }: NotesClientProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const debouncedSearch = useDebouncedCallback((value: string) => {
     setCurrentPage(1);
@@ -64,27 +62,13 @@ export default function NotesClient({ tag }: NotesClientProps) {
           />
         )}
 
-        <button
-          className={css.createButton}
-          type="button"
-          onClick={() => setIsModalOpen(true)}
-        >
-          Create note +
-        </button>
+        <Link href="/notes/action/create">Create note</Link>
       </div>
 
       {data && data.notes.length > 0 ? (
-        <NoteList
-          notes={data?.notes ?? []}
-        />
+        <NoteList notes={data?.notes ?? []} />
       ) : (
         <p>No notes found.</p>
-      )}
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm />
-        </Modal>
       )}
     </section>
   );
