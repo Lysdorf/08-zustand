@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import type { NoteTag } from "../../types/note";
 
 import { useNoteDraftStore } from "../../lib/store/noteStore";
@@ -9,12 +10,9 @@ import { createNote } from "../../lib/api";
 
 import css from "./NoteForm.module.css";
 
-interface NoteFormProps {
-  onCancel: () => void;
-}
-
-export default function NoteForm({ onCancel }: NoteFormProps) {
+export default function NoteForm() {
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const draft = useNoteDraftStore((state) => state.draft);
   const setDraft = useNoteDraftStore((state) => state.setDraft);
@@ -28,7 +26,7 @@ export default function NoteForm({ onCancel }: NoteFormProps) {
       });
 
       clearDraft();
-      onCancel();
+      router.back();
     },
   });
 
@@ -101,7 +99,11 @@ export default function NoteForm({ onCancel }: NoteFormProps) {
       </div>
 
       <div className={css.actions}>
-        <button type="button" onClick={onCancel} className={css.cancelButton}>
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className={css.cancelButton}
+        >
           Cancel
         </button>
 
